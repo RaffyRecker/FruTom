@@ -169,7 +169,7 @@
                   <span class="popular__subtitle">Fruta Ecológica</span>
                   <h3 class="popular__price">RD$60</h3>
 
-                  <button class="popular__button button">
+                  <button class="popular__button button" type="button" data-add-to-cart aria-label="Agregar al carrito">
                      <i class="ri-add-line"></i>
                   </button>
                </article>
@@ -182,7 +182,7 @@
                   <span class="popular__subtitle">Fruta Ecológica</span>
                   <h3 class="popular__price">RD$100</h3>
 
-                  <button class="popular__button button">
+                  <button class="popular__button button" type="button" data-add-to-cart aria-label="Agregar al carrito">
                      <i class="ri-add-line"></i>
                   </button>
                </article>
@@ -195,7 +195,7 @@
                   <span class="popular__subtitle">Fruta Ecológica</span>
                   <h3 class="popular__price">RD$75</h3>
 
-                  <button class="popular__button button">
+                  <button class="popular__button button" type="button" data-add-to-cart aria-label="Agregar al carrito">
                      <i class="ri-add-line"></i>
                   </button>
                </article>
@@ -208,7 +208,7 @@
                   <span class="popular__subtitle">Fruta Ecológica</span>
                   <h3 class="popular__price">RD$10</h3>
 
-                  <button class="popular__button button">
+                  <button class="popular__button button" type="button" data-add-to-cart aria-label="Agregar al carrito">
                      <i class="ri-add-line"></i>
                   </button>
                </article>
@@ -221,7 +221,7 @@
                   <span class="popular__subtitle">Fruta Ecológica</span>
                   <h3 class="popular__price">RD$100</h3>
 
-                  <button class="popular__button button">
+                  <button class="popular__button button" type="button" data-add-to-cart aria-label="Agregar al carrito">
                      <i class="ri-add-line"></i>
                   </button>
                </article>
@@ -234,7 +234,7 @@
                   <span class="popular__subtitle">Fruta Ecológica</span>
                   <h3 class="popular__price">RD$30</h3>
 
-                  <button class="popular__button button">
+                  <button class="popular__button button" type="button" data-add-to-cart aria-label="Agregar al carrito">
                      <i class="ri-add-line"></i>
                   </button>
                </article>
@@ -274,6 +274,26 @@
             </div>
          </section>
       </main>
+
+      <!--==================== CARRITO ====================-->
+      <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+      <aside class="cart-panel" id="cart-panel" aria-label="Carrito de compras" aria-hidden="true">
+         <div class="cart-header">
+            <div><span class="cart-eyebrow">TU PEDIDO</span><h2>Mi carrito <span id="cart-count-title">(0)</span></h2></div>
+            <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar carrito"><i class="ri-close-line"></i></button>
+         </div>
+         <div class="cart-items" id="cart-items"><p class="cart-empty">Tu carrito está vacío. ¡Agrega tus frutas favoritas!</p></div>
+         <div class="cart-footer">
+            <div class="cart-total"><span>Subtotal</span><strong id="cart-subtotal">RD$0</strong></div>
+            <div class="cart-total cart-grand-total"><span>Total</span><strong id="cart-total">RD$0</strong></div>
+            <label class="cart-label" for="customer-name">Nombre</label>
+            <input class="cart-input" id="customer-name" type="text" placeholder="Tu nombre">
+            <label class="cart-label" for="customer-address">Dirección de entrega</label>
+            <input class="cart-input" id="customer-address" type="text" placeholder="Calle, sector y municipio">
+            <button class="cart-checkout" id="checkout-whatsapp" type="button"><i class="ri-whatsapp-line"></i> Realizar pedido por WhatsApp</button>
+            <p class="cart-payment-note">Google Pay se habilitará al conectar la cuenta de comercio y la pasarela de pago.</p>
+         </div>
+      </aside>
 
       <!--==================== FOOTER ====================-->
       <footer class="footer">
