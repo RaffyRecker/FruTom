@@ -121,3 +121,120 @@ sr.reveal(`.home__img`, {origin: 'bottom'})
 sr.reveal(`.enjoy__card, .popular__card`, {interval: 100})
 sr.reveal(`.about__data`, {origin: 'right'})
 sr.reveal(`.about__img`, {origin: 'left'})
+
+/*=============== FRUTOM SHOPPING CART ===============*/
+(() => {
+  const panel = document.getElementById('cart-panel');
+  const overlay = document.getElementById('cart-overlay');
+  const openButton = document.getElementById('cart-open');
+  const closeButton = document.getElementById('cart-close');
+  const itemsElement = document.getElementById('cart-items');
+  const countElement = document.getElementById('cart-count');
+  const titleCount = document.getElementById('cart-count-title');
+  const subtotalElement = document.getElementById('cart-subtotal');
+  const totalElement = document.getElementById('cart-total');
+  if (!panel || !overlay || !itemsElement) return;
+
+  const storageKey = 'frutom-shopping-cart-v1';
+  let cart = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(saved)) cart = saved.filter(item =>
+      item && typeof item.name === 'string' && Number.isFinite(item.price) &&
+      Number.isInteger(item.quantity) && item.quantity > 0
+    );
+  } catch (_) { cart = []; }
+
+  const money = amount => new Intl.NumberFormat('es-DO', {
+    style: 'currency', currency: 'DOP', maximumFractionDigits: 0
+  }).format(amount);
+
+  const save = () => {
+    try { localStorage.setItem(storageKey, JSON.stringify(cart)); } catch (_) {}
+  };
+  const setOpen = open => {
+    panel.classList.toggle('is-open', open);
+    overlay.classList.toggle('is-open', open);
+    panel.setAttribute('aria-hidden', String(!open));
+    overlay.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  const render = () => {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    countElement.textContent = count;
+    titleCount.textContent = '(' + count + ')';
+    subtotalElement.textContent = money(total);
+    totalElement.textContent = money(total);
+    if (!cart.length) {
+      itemsElement.innerHTML = '<p class="cart-empty">Tu carrito está vacío. ¡Agrega tus frutas favoritas!</p>';
+      return;
+    }
+    itemsElement.innerHTML = cart.map((item, index) => `
+      <article class="cart-item">
+        <div><h3>${item.name}</h3><span class="cart-item-price">${money(item.price * item.quantity)}</span></div>
+        <div class="cart-qty">
+          <button type="button" data-cart-action="minus" data-index="${index}" aria-label="Restar">−</button>
+          <strong>${item.quantity}</strong>
+          <button type="button" data-cart-action="plus" data-index="${index}" aria-label="Sumar">+</button>
+          <button class="cart-remove" type="button" data-cart-action="remove" data-index="${index}">Quitar</button>
+        </div>
+      </article>`).join('');
+  };
+
+  openButton?.addEventListener('click', () => setOpen(true));
+  closeButton?.addEventListener('click', () => setOpen(false));
+  overlay.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+
+  document.querySelectorAll('[data-add-to-cart]').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.popular__card');
+      const name = card?.querySelector('.popular__title')?.textContent.trim();
+      const rawPrice = card?.querySelector('.popular__price')?.textContent || '';
+      const price = Number(rawPrice.replace(/[^0-9,.-]/g, '').replace(',', '.'));
+      if (!name || !Number.isFinite(price) || price <= 0) return;
+      const existing = cart.find(item => item.name === name);
+      if (existing) existing.quantity += 1;
+      else cart.push({ name, price, quantity: 1 });
+      save(); render();
+      const original = button.innerHTML;
+      button.innerHTML = '<i class="ri-check-line"></i>';
+      window.setTimeout(() => { button.innerHTML = original; }, 850);
+    });
+  });
+
+  itemsElement.addEventListener('click', event => {
+    const button = event.target.closest('[data-cart-action]');
+    if (!button) return;
+    const index = Number(button.dataset.index);
+    const item = cart[index];
+    if (!item) return;
+    if (button.dataset.cartAction === 'plus') item.quantity += 1;
+    if (button.dataset.cartAction === 'minus') item.quantity -= 1;
+    if (button.dataset.cartAction === 'remove' || item.quantity <= 0) cart.splice(index, 1);
+    save(); render();
+  });
+
+  document.getElementById('checkout-whatsapp')?.addEventListener('click', () => {
+    if (!cart.length) { alert('Agrega productos al carrito antes de realizar el pedido.'); return; }
+    const customer = document.getElementById('customer-name').value.trim();
+    const address = document.getElementById('customer-address').value.trim();
+    if (!customer || !address) {
+      alert('Por favor, escribe tu nombre y dirección de entrega.');
+      return;
+    }
+    const lines = cart.map(item => `• ${item.name} x${item.quantity} — ${money(item.price * item.quantity)}`);
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const message = [
+      '¡Hola FruTom! Quiero realizar este pedido:',
+      '', ...lines, '', `TOTAL: ${money(total)}`,
+      `Nombre: ${customer}`, `Dirección: ${address}`
+    ].join('\n');
+    window.open('https://wa.me/18496576065?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+  });
+
+  render();
+})();
