@@ -256,16 +256,34 @@ if (typeof window.ScrollReveal === 'function') {
       alert('Google Pay todavía está en preparación. No se ha realizado ningún cobro.');
       return;
     }
-    const lines = cart.map(item => `• ${item.name} x${item.quantity} — ${money(item.price * item.quantity)}`);
+    const lines = cart.map((item, index) =>
+      `${index + 1}. ${item.name}  |  ${item.quantity} x ${money(item.price)} = ${money(item.price * item.quantity)}`
+    );
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const message = [
-      '¡Hola FruTom! Quiero realizar este pedido:',
-      '', ...lines, '', `TOTAL: ${money(total)}`,
-      `Nombre: ${customer}`, `Teléfono: ${phone}`,
+      '🍃 *FRUTOM | NUEVO PEDIDO*',
+      '━━━━━━━━━━━━━━━━━━',
+      '',
+      '🛒 *DETALLE DEL PEDIDO*',
+      ...lines,
+      '',
+      '━━━━━━━━━━━━━━━━━━',
+      `💰 *TOTAL: ${money(total)}*`,
+      '━━━━━━━━━━━━━━━━━━',
+      '',
+      '👤 *DATOS DEL CLIENTE*',
+      `Nombre: ${customer}`,
+      `Teléfono: ${phone}`,
+      '',
+      '🚚 *DATOS DE ENTREGA*',
       `Dirección: ${address}`,
       note ? `Indicaciones: ${note}` : '',
-      'Método de pago: Pago al recibir',
-      'No se ha realizado ningún pago en línea.'
+      '',
+      '💳 *MÉTODO DE PAGO*',
+      'Pago al recibir',
+      '',
+      '✅ Pedido preparado desde la tienda FruTom.',
+      'El pago no se ha realizado en línea.'
     ].filter(Boolean).join('\\n');
     window.open('https://wa.me/18496576065?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
   });
