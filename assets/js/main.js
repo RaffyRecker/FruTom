@@ -261,28 +261,28 @@ if (typeof window.ScrollReveal === 'function') {
     );
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const message = [
-      '🍃 *FRUTOM | NUEVO PEDIDO*',
+      '\u{1F343} *FRUTOM | NUEVO PEDIDO*',
       '━━━━━━━━━━━━━━━━━━',
       '',
-      '🛒 *DETALLE DEL PEDIDO*',
+      '\u{1F6D2} *DETALLE DEL PEDIDO*',
       ...lines,
       '',
       '━━━━━━━━━━━━━━━━━━',
-      `💰 *TOTAL: ${money(total)}*`,
+      `\u{1F4B0} *TOTAL: ${money(total)}*`,
       '━━━━━━━━━━━━━━━━━━',
       '',
-      '👤 *DATOS DEL CLIENTE*',
+      '\u{1F464} *DATOS DEL CLIENTE*',
       `Nombre: ${customer}`,
       `Teléfono: ${phone}`,
       '',
-      '🚚 *DATOS DE ENTREGA*',
+      '\u{1F69A} *DATOS DE ENTREGA*',
       `Dirección: ${address}`,
       note ? `Indicaciones: ${note}` : '',
       '',
-      '💳 *MÉTODO DE PAGO*',
+      '\u{1F4B3} *MÉTODO DE PAGO*',
       'Pago al recibir',
       '',
-      '✅ Pedido preparado desde la tienda FruTom.',
+      '\u{2705} Pedido preparado desde la tienda FruTom.',
       'El pago no se ha realizado en línea.'
     ].filter(Boolean).join('\n');
     window.open('https://wa.me/18496576065?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
