@@ -132,6 +132,7 @@ if (typeof window.ScrollReveal === 'function') {
   const panel = document.getElementById('cart-panel');
   const overlay = document.getElementById('cart-overlay');
   const openButton = document.getElementById('cart-open');
+  const clearButton = document.getElementById('cart-clear');
   const closeButton = document.getElementById('cart-close');
   const itemsElement = document.getElementById('cart-items');
   const countElement = document.getElementById('cart-count');
@@ -171,6 +172,7 @@ if (typeof window.ScrollReveal === 'function') {
     titleCount.textContent = '(' + count + ')';
     subtotalElement.textContent = money(total);
     totalElement.textContent = money(total);
+    if (clearButton) clearButton.disabled = cart.length === 0;
     if (!cart.length) {
       itemsElement.innerHTML = '<p class="cart-empty">Tu carrito está vacío. ¡Agrega tus frutas favoritas!</p>';
       return;
@@ -189,6 +191,13 @@ if (typeof window.ScrollReveal === 'function') {
 
   openButton?.addEventListener('click', () => setOpen(true));
   closeButton?.addEventListener('click', () => setOpen(false));
+  clearButton?.addEventListener('click', () => {
+    if (!cart.length) return;
+    if (!window.confirm('¿Seguro que deseas eliminar todos los productos del carrito?')) return;
+    cart = [];
+    save();
+    render();
+  });
   overlay.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') setOpen(false);
