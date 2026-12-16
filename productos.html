@@ -153,7 +153,28 @@
 
 
 </main>
-      <!--==================== CARRITO ====================-->
+
+      <!-- Ficha flotante de producto: estilo imagen + informacion -->
+      <div class="fruit-modal-overlay" id="fruit-modal-overlay" aria-hidden="true"></div>
+      <section class="fruit-modal" id="fruit-modal" role="dialog" aria-modal="true" aria-labelledby="fruit-modal-title" aria-hidden="true">
+         <button class="fruit-modal-close" id="fruit-modal-close" type="button" aria-label="Cerrar ficha"><i class="ri-close-line"></i></button>
+         <div class="fruit-modal-layout">
+            <div class="fruit-modal-visual"><img id="fruit-modal-image" src="" alt=""></div>
+            <div class="fruit-modal-content">
+               <span class="fruit-modal-kicker">FRUTOM · FRUTAS FRESCAS</span>
+               <h2 id="fruit-modal-title"></h2>
+               <p class="fruit-modal-subtitle" id="fruit-modal-subtitle"></p>
+               <strong class="fruit-modal-price" id="fruit-modal-price"></strong>
+               <p class="fruit-modal-description" id="fruit-modal-description"></p>
+               <div class="fruit-modal-facts">
+                  <div><span>Beneficios</span><p id="fruit-modal-benefits"></p></div>
+                  <div><span>Conservación</span><p id="fruit-modal-storage"></p></div>
+               </div>
+               <button class="fruit-modal-add" id="fruit-modal-add" type="button"><i class="ri-shopping-cart-2-line"></i> Agregar al carrito</button>
+            </div>
+         </div>
+      </section>
+\n      <!--==================== CARRITO ====================-->
       <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
       <aside class="cart-panel" id="cart-panel" aria-label="Carrito de compras" aria-hidden="true">
          <div class="cart-header">
