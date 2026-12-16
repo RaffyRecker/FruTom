@@ -358,8 +358,28 @@ if (typeof window.ScrollReveal === 'function') {
     document.getElementById('fruit-modal-benefits').textContent = info.benefits;
     document.getElementById('fruit-modal-storage').textContent = info.storage;
     const modalImage = document.getElementById('fruit-modal-image');
-    modalImage.src = image?.getAttribute('src') || '';
+    const gallery = document.getElementById('fruit-modal-gallery');
+    const mainImage = image?.getAttribute('src') || '';
+    modalImage.src = mainImage;
     modalImage.alt = name;
+    if (gallery) {
+      const extraPhotos = [
+        'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=85',
+        'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=700&q=85',
+        'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=85'
+      ];
+      const photos = [...new Set([mainImage, ...extraPhotos].filter(Boolean))];
+      gallery.innerHTML = photos.map((src, index) =>
+        '<button class="fruit-modal-thumb' + (index === 0 ? ' is-active' : '') + '" type="button" aria-label="Ver foto ' + (index + 1) + '"><img src="' + src + '" alt="' + name + ' - foto ' + (index + 1) + '" loading="lazy"></button>'
+      ).join('');
+      gallery.querySelectorAll('.fruit-modal-thumb').forEach((thumb, index) => {
+        thumb.addEventListener('click', () => {
+          modalImage.src = photos[index];
+          gallery.querySelectorAll('.fruit-modal-thumb').forEach(item => item.classList.remove('is-active'));
+          thumb.classList.add('is-active');
+        });
+      });
+    }
     document.getElementById('fruit-modal-add').onclick = () => {
       const addButton = card.querySelector('[data-add-to-cart]');
       addButton?.click();
