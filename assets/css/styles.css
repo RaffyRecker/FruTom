@@ -1131,3 +1131,18 @@ body.dark-theme{
 .fruit-modal-facts p { font-size:.82rem; line-height:1.55; }
 .fruit-modal-add { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; width:100%; padding:1rem; border-radius:2rem; background:var(--first-color); color:white; font:600 .9rem var(--body-font); cursor:pointer; }
 @media(max-width:650px) { .fruit-modal { width:calc(100% - 1.25rem); max-height:calc(100dvh - 1.25rem); border-radius:1.1rem; } .fruit-modal-layout { grid-template-columns:1fr; } .fruit-modal-visual { min-height:190px; max-height:220px; padding:1.2rem; border-radius:1.1rem 1.1rem 0 0; } .fruit-modal-visual img { width:170px; max-height:185px; } .fruit-modal-content { padding:1.4rem 1.25rem 1.5rem; } .fruit-modal-content h2 { font-size:1.65rem; } .fruit-modal-close { top:.65rem; right:.65rem; } }
+
+
+/* Transparencia sutil para la ficha flotante */
+.fruit-modal {
+  background: color-mix(in srgb, var(--body-color) 86%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+  border: 1px solid rgba(255,255,255,.32);
+}
+.fruit-modal-visual {
+  background: color-mix(in srgb, var(--container-color) 72%, transparent);
+}
+.fruit-modal-facts div {
+  background: color-mix(in srgb, var(--container-color) 72%, transparent);
+}
