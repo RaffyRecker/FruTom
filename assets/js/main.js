@@ -216,7 +216,7 @@ if (typeof window.ScrollReveal === 'function') {
 
     save();
     render();
-    setOpen(true);
+    // El producto se agrega en segundo plano; el carrito solo se abre al pulsar su icono.
 
     const icon = button.querySelector('i');
     if (icon) {
