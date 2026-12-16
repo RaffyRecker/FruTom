@@ -284,7 +284,7 @@ if (typeof window.ScrollReveal === 'function') {
       '',
       '✅ Pedido preparado desde la tienda FruTom.',
       'El pago no se ha realizado en línea.'
-    ].filter(Boolean).join('\\n');
+    ].filter(Boolean).join('\n');
     window.open('https://wa.me/18496576065?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
   });
 
