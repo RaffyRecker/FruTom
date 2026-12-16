@@ -1094,3 +1094,15 @@ body.dark-theme{
 .payment-soon { margin-left:auto; color:var(--first-color); font-size:.65rem; font-weight:700; }
 .cart-footer { max-height:72%; overflow-y:auto; padding-bottom:1rem; }
 @media(max-height:760px) { .cart-footer { max-height:66%; } }
+
+
+/*=============== CLEAR CART BUTTON ===============*/
+.cart-clear {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  width: 100%; margin: .8rem 0 .25rem; padding: .65rem .9rem;
+  border: 1px solid rgba(212, 68, 68, .28); border-radius: .7rem;
+  background: transparent; color: #c43d3d; font: inherit; font-size: .82rem;
+  font-weight: 600; cursor: pointer; transition: background .2s, opacity .2s;
+}
+.cart-clear:hover:not(:disabled) { background: rgba(212, 68, 68, .08); }
+.cart-clear:disabled { opacity: .4; cursor: not-allowed; }
