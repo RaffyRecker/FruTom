@@ -242,9 +242,16 @@ if (typeof window.ScrollReveal === 'function') {
   });
 
   const phoneInput = document.getElementById('customer-phone');
+  const getPhoneDigits = value => value.replace(/\D/g, '').slice(0, 10);
+  const formatDominicanPhone = digits => {
+    if (!digits.length) return '';
+    if (digits.length <= 3) return '(' + digits;
+    if (digits.length <= 6) return '(' + digits.slice(0, 3) + ') ' + digits.slice(3);
+    return '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6);
+  };
   phoneInput?.addEventListener('input', () => {
-    // Permite únicamente dígitos en el teléfono de contacto.
-    phoneInput.value = phoneInput.value.replace(/\\D/g, '').slice(0, 15);
+    const digits = getPhoneDigits(phoneInput.value);
+    phoneInput.value = formatDominicanPhone(digits);
   });
 
   document.getElementById('checkout-whatsapp')?.addEventListener('click', () => {
@@ -254,8 +261,9 @@ if (typeof window.ScrollReveal === 'function') {
     const address = document.getElementById('customer-address').value.trim();
     const note = document.getElementById('customer-note').value.trim();
     const payment = document.querySelector('input[name="payment-method"]:checked')?.value || 'contra-entrega';
-    if (phone && !/^\\d{7,15}$/.test(phone)) {
-      alert('El teléfono debe contener solo números (entre 7 y 15 dígitos).');
+    const phoneDigits = getPhoneDigits(phone);
+    if (phoneDigits.length !== 10 || !/^(809|829|849)/.test(phoneDigits)) {
+      alert('Introduce un teléfono válido de República Dominicana: 10 dígitos con código 809, 829 o 849.');
       phoneInput?.focus();
       return;
     }
@@ -284,7 +292,7 @@ if (typeof window.ScrollReveal === 'function') {
       '',
       '\u{1F464} *DATOS DEL CLIENTE*',
       `Nombre: ${customer}`,
-      `Teléfono: ${phone}`,
+      `Teléfono: ${formatDominicanPhone(phoneDigits)}`,
       '',
       '\u{1F69A} *DATOS DE ENTREGA*',
       `Dirección: ${address}`,
