@@ -325,3 +325,65 @@ if (typeof window.ScrollReveal === 'function') {
 
   render();
 })();
+
+
+/*=============== FRUTOM PRODUCT QUICK VIEW ===============*/
+(() => {
+  const dialog = document.getElementById('fruit-modal');
+  const overlay = document.getElementById('fruit-modal-overlay');
+  if (!dialog || !overlay) return;
+  const details = {
+    'manzana': { description: 'Fruta de pulpa crujiente y sabor dulce o ligeramente ácido. Ideal para consumir fresca o añadir a ensaladas.', benefits: 'Aporta fibra y vitamina C.', storage: 'Guárdala en un lugar fresco o en el refrigerador.' },
+    'sandía': { description: 'Fruta jugosa y refrescante, de pulpa dulce y alto contenido de agua. Perfecta para disfrutar fría.', benefits: 'Contribuye a la hidratación y aporta vitaminas A y C.', storage: 'Refrigérala una vez cortada y mantenla cubierta.' },
+    'piña': { description: 'Fruta tropical de sabor dulce con un toque ácido y aroma característico.', benefits: 'Contiene vitamina C y bromelina.', storage: 'Conserva la pieza entera en un lugar fresco; después de cortarla, refrigérala.' },
+    'banana': { description: 'Fruta suave y dulce, práctica para consumir como merienda o acompañar desayunos.', benefits: 'Aporta potasio, vitamina B6 y fibra.', storage: 'Déjala madurar a temperatura ambiente; refrigérala cuando esté madura.' },
+    'fresas': { description: 'Pequeñas frutas de color rojo, aroma agradable y sabor dulce con notas ligeramente ácidas.', benefits: 'Aportan vitamina C, fibra y antioxidantes.', storage: 'Refrigéralas sin lavar y lávalas justo antes de consumir.' },
+    'mango': { description: 'Fruta tropical de pulpa aromática, textura suave y sabor dulce.', benefits: 'Aporta vitaminas A y C.', storage: 'Deja madurar a temperatura ambiente; una vez maduro, refrigéralo.' }
+  };
+  const close = () => {
+    dialog.classList.remove('is-visible'); overlay.classList.remove('is-visible');
+    dialog.setAttribute('aria-hidden', 'true'); overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+  const open = card => {
+    const name = card.querySelector('.popular__title')?.textContent.trim() || '';
+    const subtitle = card.querySelector('.popular__subtitle')?.textContent.trim() || 'Fruta fresca';
+    const price = card.querySelector('.popular__price')?.textContent.trim() || '';
+    const image = card.querySelector('.popular__img');
+    const info = details[name.toLocaleLowerCase('es')] || { description: 'Una opción fresca para disfrutar en cualquier momento del día.', benefits: 'Parte de una alimentación variada y equilibrada.', storage: 'Conserva según su madurez y refrigera después de cortar.' };
+    document.getElementById('fruit-modal-title').textContent = name;
+    document.getElementById('fruit-modal-subtitle').textContent = subtitle;
+    document.getElementById('fruit-modal-price').textContent = price;
+    document.getElementById('fruit-modal-description').textContent = info.description;
+    document.getElementById('fruit-modal-benefits').textContent = info.benefits;
+    document.getElementById('fruit-modal-storage').textContent = info.storage;
+    const modalImage = document.getElementById('fruit-modal-image');
+    modalImage.src = image?.getAttribute('src') || '';
+    modalImage.alt = name;
+    document.getElementById('fruit-modal-add').onclick = () => {
+      const addButton = card.querySelector('[data-add-to-cart]');
+      addButton?.click();
+      close();
+    };
+    dialog.classList.add('is-visible'); overlay.classList.add('is-visible');
+    dialog.setAttribute('aria-hidden', 'false'); overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('fruit-modal-close').focus();
+  };
+  document.querySelectorAll('.popular__card').forEach(card => {
+    card.classList.add('popular__card-clickable');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Ver información de ' + (card.querySelector('.popular__title')?.textContent.trim() || 'fruta'));
+    card.addEventListener('click', event => {
+      if (event.target.closest('[data-add-to-cart]')) return;
+      open(card);
+    });
+    card.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && event.target === card) { event.preventDefault(); open(card); }
+    });
+  });
+  document.getElementById('fruit-modal-close')?.addEventListener('click', close);
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && dialog.classList.contains('is-visible')) close(); });
+})();
