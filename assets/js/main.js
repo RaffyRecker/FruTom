@@ -189,21 +189,39 @@ sr.reveal(`.about__img`, {origin: 'left'})
     if (event.key === 'Escape') setOpen(false);
   });
 
-  document.querySelectorAll('[data-add-to-cart]').forEach(button => {
-    button.addEventListener('click', () => {
-      const card = button.closest('.popular__card');
-      const name = card?.querySelector('.popular__title')?.textContent.trim();
-      const rawPrice = card?.querySelector('.popular__price')?.textContent || '';
-      const price = Number(rawPrice.replace(/[^0-9,.-]/g, '').replace(',', '.'));
-      if (!name || !Number.isFinite(price) || price <= 0) return;
-      const existing = cart.find(item => item.name === name);
-      if (existing) existing.quantity += 1;
-      else cart.push({ name, price, quantity: 1 });
-      save(); render();
-      const original = button.innerHTML;
-      button.innerHTML = '<i class="ri-check-line"></i>';
-      window.setTimeout(() => { button.innerHTML = original; }, 850);
-    });
+  // Delegación de eventos: funciona incluso si los botones se vuelven a renderizar.
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-add-to-cart]');
+    if (!button) return;
+    event.preventDefault();
+
+    const card = button.closest('.popular__card');
+    const name = card?.querySelector('.popular__title')?.textContent.trim();
+    const rawPrice = card?.querySelector('.popular__price')?.textContent || '';
+    const price = Number(rawPrice.replace(/[^0-9,.-]/g, '').replace(',', '.'));
+
+    if (!name || !Number.isFinite(price) || price <= 0) {
+      alert('No se pudo agregar este producto. Inténtalo nuevamente.');
+      return;
+    }
+
+    const existing = cart.find(item => item.name === name);
+    if (existing) existing.quantity += 1;
+    else cart.push({ name, price, quantity: 1 });
+
+    save();
+    render();
+    setOpen(true);
+
+    const icon = button.querySelector('i');
+    if (icon) {
+      icon.classList.remove('ri-add-line');
+      icon.classList.add('ri-check-line');
+      window.setTimeout(() => {
+        icon.classList.remove('ri-check-line');
+        icon.classList.add('ri-add-line');
+      }, 850);
+    }
   });
 
   itemsElement.addEventListener('click', event => {
