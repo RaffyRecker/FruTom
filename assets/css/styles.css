@@ -1078,3 +1078,19 @@ body.dark-theme{
 .cart-checkout { width:100%; margin-top:.85rem; padding:.95rem 1rem; border-radius:2rem; color:white; background:#159b58; font-weight:600; cursor:pointer; }
 .cart-payment-note { font-size:.7rem; color:var(--text-color-light); text-align:center; margin-top:.7rem; }
 @media(max-width:400px) { .cart-panel { padding:1rem; } }
+
+/*=============== CHECKOUT PREPARADO (SIN COBROS) ===============*/
+.checkout-heading { margin:.9rem 0 .35rem; }
+.checkout-heading h3 { font-family:var(--second-font); font-size:1.15rem; margin-top:.25rem; color:var(--title-color); }
+.cart-textarea { resize:vertical; min-height:2.8rem; font:inherit; }
+.checkout-payment { margin-top:1rem; padding:.9rem; border:1px solid var(--container-color); border-radius:.85rem; }
+.payment-option { display:flex; align-items:center; gap:.65rem; padding:.75rem 0; cursor:pointer; }
+.payment-option + .payment-option { border-top:1px solid var(--container-color); }
+.payment-option input { accent-color:var(--first-color); width:1rem; height:1rem; flex-shrink:0; }
+.payment-option span:nth-child(2) { display:grid; gap:.2rem; }
+.payment-option strong { color:var(--title-color); font-size:.88rem; }
+.payment-option small { color:var(--text-color-light); font-size:.72rem; }
+.payment-option-disabled { opacity:.58; cursor:not-allowed; }
+.payment-soon { margin-left:auto; color:var(--first-color); font-size:.65rem; font-weight:700; }
+.cart-footer { max-height:72%; overflow-y:auto; padding-bottom:1rem; }
+@media(max-height:760px) { .cart-footer { max-height:66%; } }
