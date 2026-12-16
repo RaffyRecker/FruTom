@@ -182,7 +182,7 @@ if (typeof window.ScrollReveal === 'function') {
           <button type="button" data-cart-action="minus" data-index="${index}" aria-label="Restar">−</button>
           <strong>${item.quantity}</strong>
           <button type="button" data-cart-action="plus" data-index="${index}" aria-label="Sumar">+</button>
-          <button class="cart-remove" type="button" data-cart-action="remove" data-index="${index}">Quitar</button>
+          <button class="cart-remove" type="button" data-cart-action="remove" data-index="${index}" aria-label="Quitar ${item.name}" title="Quitar producto"><i class="ri-delete-bin-line" aria-hidden="true"></i></button>
         </div>
       </article>`).join('');
   };
