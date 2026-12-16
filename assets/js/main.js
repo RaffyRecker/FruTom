@@ -221,9 +221,16 @@ sr.reveal(`.about__img`, {origin: 'left'})
   document.getElementById('checkout-whatsapp')?.addEventListener('click', () => {
     if (!cart.length) { alert('Agrega productos al carrito antes de realizar el pedido.'); return; }
     const customer = document.getElementById('customer-name').value.trim();
+    const phone = document.getElementById('customer-phone').value.trim();
     const address = document.getElementById('customer-address').value.trim();
-    if (!customer || !address) {
-      alert('Por favor, escribe tu nombre y dirección de entrega.');
+    const note = document.getElementById('customer-note').value.trim();
+    const payment = document.querySelector('input[name="payment-method"]:checked')?.value || 'contra-entrega';
+    if (!customer || !phone || !address) {
+      alert('Completa tu nombre, teléfono y dirección de entrega.');
+      return;
+    }
+    if (payment === 'google-pay') {
+      alert('Google Pay todavía está en preparación. No se ha realizado ningún cobro.');
       return;
     }
     const lines = cart.map(item => `• ${item.name} x${item.quantity} — ${money(item.price * item.quantity)}`);
@@ -231,8 +238,12 @@ sr.reveal(`.about__img`, {origin: 'left'})
     const message = [
       '¡Hola FruTom! Quiero realizar este pedido:',
       '', ...lines, '', `TOTAL: ${money(total)}`,
-      `Nombre: ${customer}`, `Dirección: ${address}`
-    ].join('\n');
+      `Nombre: ${customer}`, `Teléfono: ${phone}`,
+      `Dirección: ${address}`,
+      note ? `Indicaciones: ${note}` : '',
+      'Método de pago: Pago al recibir',
+      'No se ha realizado ningún pago en línea.'
+    ].filter(Boolean).join('\\n');
     window.open('https://wa.me/18496576065?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
   });
 

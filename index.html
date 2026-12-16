@@ -292,12 +292,22 @@
          <div class="cart-footer">
             <div class="cart-total"><span>Subtotal</span><strong id="cart-subtotal">RD$0</strong></div>
             <div class="cart-total cart-grand-total"><span>Total</span><strong id="cart-total">RD$0</strong></div>
-            <label class="cart-label" for="customer-name">Nombre</label>
-            <input class="cart-input" id="customer-name" type="text" placeholder="Tu nombre">
-            <label class="cart-label" for="customer-address">Dirección de entrega</label>
-            <input class="cart-input" id="customer-address" type="text" placeholder="Calle, sector y municipio">
-            <button class="cart-checkout" id="checkout-whatsapp" type="button"><i class="ri-whatsapp-line"></i> Realizar pedido por WhatsApp</button>
-            <p class="cart-payment-note">Google Pay se habilitará al conectar la cuenta de comercio y la pasarela de pago.</p>
+            <div class="checkout-heading"><span class="cart-eyebrow">DATOS DE ENTREGA</span><h3>Completa tu pedido</h3></div>
+            <label class="cart-label" for="customer-name">Nombre completo *</label>
+            <input class="cart-input" id="customer-name" type="text" autocomplete="name" placeholder="Tu nombre" required>
+            <label class="cart-label" for="customer-phone">Teléfono / WhatsApp *</label>
+            <input class="cart-input" id="customer-phone" type="tel" autocomplete="tel" placeholder="Ej. 809 555 1234" required>
+            <label class="cart-label" for="customer-address">Dirección de entrega *</label>
+            <textarea class="cart-input cart-textarea" id="customer-address" autocomplete="street-address" placeholder="Calle, número, sector y municipio" rows="2" required></textarea>
+            <label class="cart-label" for="customer-note">Indicaciones (opcional)</label>
+            <textarea class="cart-input cart-textarea" id="customer-note" placeholder="Referencia para encontrar tu dirección" rows="2"></textarea>
+            <div class="checkout-payment">
+              <span class="cart-eyebrow">MÉTODO DE PAGO</span>
+              <label class="payment-option"><input type="radio" name="payment-method" value="contra-entrega" checked> <span><strong>Pago al recibir</strong><small>Coordina el pago al momento de la entrega.</small></span></label>
+              <label class="payment-option payment-option-disabled"><input type="radio" name="payment-method" value="google-pay" disabled> <span><strong>Google Pay</strong><small>Próximamente · todavía no acepta cobros.</small></span><span class="payment-soon">Próximamente</span></label>
+            </div>
+            <button class="cart-checkout" id="checkout-whatsapp" type="button"><i class="ri-whatsapp-line"></i> Enviar pedido por WhatsApp</button>
+            <p class="cart-payment-note">No se realizará ningún cobro en línea.</p>
          </div>
       </aside>
 
