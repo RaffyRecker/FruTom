@@ -69,9 +69,9 @@ const scrollActive = () =>{
 			  sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
 
 		if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight){
-			sectionsClass.classList.add('active-link')
+			sectionsClass?.classList.add('active-link')
 		}else{
-			sectionsClass.classList.remove('active-link')
+			sectionsClass?.classList.remove('active-link')
 		}                                                    
 	})
 }
@@ -94,11 +94,11 @@ const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'ri-moo
 if (selectedTheme) {
   // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the dark
   document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
-  themeButton.classList[selectedIcon === 'ri-moon-line' ? 'add' : 'remove'](iconTheme)
+  if (themeButton) themeButton.classList[selectedIcon === 'ri-moon-line' ? 'add' : 'remove'](iconTheme)
 }
 
 // Activate / deactivate the theme manually with the button
-themeButton.addEventListener('click', () => {
+themeButton?.addEventListener('click', () => {
     // Add or remove the dark / icon theme
     document.body.classList.toggle(darkTheme)
     themeButton.classList.toggle(iconTheme)
@@ -108,19 +108,24 @@ themeButton.addEventListener('click', () => {
 })
 
 /*=============== SCROLL REVEAL ANIMATION ===============*/
-const sr = ScrollReveal({
-    origin: 'top',
-    distance: '60px',
-    duration: 2500,
-    delay: 400,
-    // reset: true,  //Animation repeat
-})
-
-sr.reveal(`.home__data, join__container, .footer`)
-sr.reveal(`.home__img`, {origin: 'bottom'})
-sr.reveal(`.enjoy__card, .popular__card`, {interval: 100})
-sr.reveal(`.about__data`, {origin: 'right'})
-sr.reveal(`.about__img`, {origin: 'left'})
+// Las animaciones son opcionales: nunca deben impedir que funcione el carrito.
+if (typeof window.ScrollReveal === 'function') {
+  try {
+    const sr = window.ScrollReveal({
+      origin: 'top',
+      distance: '60px',
+      duration: 2500,
+      delay: 400,
+    });
+    sr.reveal('.home__data, .join__container, .footer');
+    sr.reveal('.home__img', { origin: 'bottom' });
+    sr.reveal('.enjoy__card, .popular__card', { interval: 100 });
+    sr.reveal('.about__data', { origin: 'right' });
+    sr.reveal('.about__img', { origin: 'left' });
+  } catch (error) {
+    console.warn('ScrollReveal no pudo inicializarse; el sitio continúa funcionando.', error);
+  }
+}
 
 /*=============== FRUTOM SHOPPING CART ===============*/
 (() => {
