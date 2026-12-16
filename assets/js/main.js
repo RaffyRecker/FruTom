@@ -139,6 +139,7 @@ if (typeof window.ScrollReveal === 'function') {
   const titleCount = document.getElementById('cart-count-title');
   const subtotalElement = document.getElementById('cart-subtotal');
   const totalElement = document.getElementById('cart-total');
+  const itbisElement = document.getElementById('cart-itbis');
   if (!panel || !overlay || !itemsElement) return;
 
   const storageKey = 'frutom-shopping-cart-v1';
@@ -167,10 +168,14 @@ if (typeof window.ScrollReveal === 'function') {
   };
   const render = () => {
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    // Las frutas frescas y sin procesar vendidas en FruTom están exentas de ITBIS en RD.
+    const itbis = 0;
+    const total = subtotal + itbis;
     countElement.textContent = count;
     titleCount.textContent = '(' + count + ')';
-    subtotalElement.textContent = money(total);
+    subtotalElement.textContent = money(subtotal);
+    if (itbisElement) itbisElement.textContent = money(itbis);
     totalElement.textContent = money(total);
     if (clearButton) clearButton.disabled = cart.length === 0;
     if (!cart.length) {
@@ -296,6 +301,8 @@ if (typeof window.ScrollReveal === 'function') {
       ...lines,
       '',
       '━━━━━━━━━━━━━━━━━━',
+      `Subtotal: ${money(total)}`,
+      `ITBIS (frutas frescas exentas): ${money(0)}`,
       `\u{1F4B0} *TOTAL: ${money(total)}*`,
       '━━━━━━━━━━━━━━━━━━',
       '',
