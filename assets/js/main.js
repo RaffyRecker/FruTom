@@ -241,6 +241,12 @@ if (typeof window.ScrollReveal === 'function') {
     save(); render();
   });
 
+  const phoneInput = document.getElementById('customer-phone');
+  phoneInput?.addEventListener('input', () => {
+    // Permite únicamente dígitos en el teléfono de contacto.
+    phoneInput.value = phoneInput.value.replace(/\\D/g, '').slice(0, 15);
+  });
+
   document.getElementById('checkout-whatsapp')?.addEventListener('click', () => {
     if (!cart.length) { alert('Agrega productos al carrito antes de realizar el pedido.'); return; }
     const customer = document.getElementById('customer-name').value.trim();
@@ -248,6 +254,11 @@ if (typeof window.ScrollReveal === 'function') {
     const address = document.getElementById('customer-address').value.trim();
     const note = document.getElementById('customer-note').value.trim();
     const payment = document.querySelector('input[name="payment-method"]:checked')?.value || 'contra-entrega';
+    if (phone && !/^\\d{7,15}$/.test(phone)) {
+      alert('El teléfono debe contener solo números (entre 7 y 15 dígitos).');
+      phoneInput?.focus();
+      return;
+    }
     if (!customer || !phone || !address) {
       alert('Completa tu nombre, teléfono y dirección de entrega.');
       return;
