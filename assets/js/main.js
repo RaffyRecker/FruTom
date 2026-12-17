@@ -367,8 +367,7 @@ if (typeof window.ScrollReveal === 'function') {
       ],
       "sandía": [
             "https://images.unsplash.com/photo-1563114773-84221bd62daa?auto=format&fit=crop&w=900&q=85",
-            "https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=900&q=85",
-            "https://images.unsplash.com/photo-1595841004771-3c8b7f1d3c2c?auto=format&fit=crop&w=900&q=85"
+            "https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=900&q=85"
       ],
       "piña": [
             "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=900&q=85",
@@ -382,7 +381,7 @@ if (typeof window.ScrollReveal === 'function') {
       ],
       "fresas": [
             "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=900&q=85",
-                    "https://images.unsplash.com/photo-1543528176-61b239e7d4d4?auto=format&fit=crop&w=900&q=85"
+            "https://images.unsplash.com/photo-1543528176-61b239e7d4d4?auto=format&fit=crop&w=900&q=85"
       ],
       "mango": [
             "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=900&q=85",
@@ -390,26 +389,14 @@ if (typeof window.ScrollReveal === 'function') {
             "https://images.unsplash.com/photo-1582655299221-2b6bffb1a7b5?auto=format&fit=crop&w=900&q=85"
       ]
 };
-    const photos = fruitPhotos[name.toLocaleLowerCase('es')] || [];
-    // Cada ficha usa exclusivamente fotografías de la fruta seleccionada.
-    if (photos.length) {
-      modalImage.src = photos[0];
-      modalImage.alt = name + ' fresca';
-    } else {
-      modalImage.src = image?.getAttribute('src') || '';
-      modalImage.alt = name;
-    }
+    // La imagen principal se conserva exactamente como aparece en la tarjeta del producto.
+    modalImage.src = image?.getAttribute('src') || '';
+    modalImage.alt = name;
+    const extraPhotos = fruitPhotos[name.toLocaleLowerCase('es')] || [];
     if (gallery) {
-      gallery.innerHTML = photos.map((src, index) =>
-        '<button class="fruit-modal-thumb' + (index === 0 ? ' is-active' : '') + '" type="button" aria-label="Ver foto ' + (index + 1) + ' de ' + name + '"><img src="' + src + '" alt="' + name + ' - foto ' + (index + 1) + '" loading="lazy"></button>'
+      gallery.innerHTML = extraPhotos.map((src, index) =>
+        '<span class="fruit-modal-thumb" aria-label="Foto adicional ' + (index + 1) + ' de ' + name + '"><img src="' + src + '" alt="' + name + ' - foto adicional ' + (index + 1) + '" loading="lazy"></span>'
       ).join('');
-      gallery.querySelectorAll('.fruit-modal-thumb').forEach((thumb, index) => {
-        thumb.addEventListener('click', () => {
-          modalImage.src = photos[index];
-          gallery.querySelectorAll('.fruit-modal-thumb').forEach(item => item.classList.remove('is-active'));
-          thumb.classList.add('is-active');
-        });
-      });
     }
     document.getElementById('fruit-modal-add').onclick = () => {
       const addButton = card.querySelector('[data-add-to-cart]');
