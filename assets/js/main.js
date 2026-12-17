@@ -127,6 +127,18 @@ if (typeof window.ScrollReveal === 'function') {
     sr.reveal('.enjoy .section__title');
     sr.reveal('.about__data', { origin: 'right' });
     sr.reveal('.about__img', { origin: 'left' });
+
+    // Animaciones específicas de la página Nosotros.
+    if (document.getElementById('nosotros')) {
+      sr.reveal('.about-page__copy', { origin: 'left' });
+      sr.reveal('.about-page__hero-image', { origin: 'right', delay: 200 });
+      sr.reveal('.about-page__story-image', { origin: 'left' });
+      sr.reveal('.about-page__story-copy', { origin: 'right' });
+      sr.reveal('.about-page__section-heading', { origin: 'top' });
+      sr.reveal('.about-page__card', { interval: 150, origin: 'bottom' });
+      sr.reveal('.about-page__values-grid article', { interval: 120, origin: 'bottom' });
+      sr.reveal('.about-page__cta', { origin: 'bottom' });
+    }
   } catch (error) {
     console.warn('ScrollReveal no pudo inicializarse; el sitio continúa funcionando.', error);
   }
