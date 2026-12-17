@@ -1416,3 +1416,27 @@ body.dark-theme{
  .testimonials__card { padding:2.2rem 1.5rem; }
  .testimonials__cta { flex-direction:row; justify-content:space-between; text-align:left; padding:2.5rem 3rem; }
 }
+
+
+/*=============== PREGUNTAS FRECUENTES FRUTOM ===============*/
+.faq-page { position:relative; overflow:hidden; padding-top:6.5rem; }
+.faq__intro { max-width:720px; margin:0 auto 3rem; text-align:center; }
+.faq__intro .section__title { margin-bottom:1rem; }
+.faq__intro .section__title span { color:var(--first-color); }
+.faq__intro p { max-width:620px; margin-inline:auto; line-height:1.8; }
+.faq__content { display:grid; gap:1.5rem; max-width:900px; }
+.faq__group { padding:1.5rem; border-radius:1.3rem; background:var(--container-color); }
+.faq__group h2 { display:flex; align-items:center; gap:.65rem; margin-bottom:1rem; color:var(--title-color); font:1.35rem var(--second-font); }
+.faq__group h2 i { color:var(--first-color); font-size:1.4rem; }
+.faq__item { border-top:1px solid color-mix(in srgb,var(--first-color) 18%,transparent); }
+.faq__item summary { position:relative; padding:1.1rem 2rem 1.1rem 0; color:var(--title-color); font-weight:600; cursor:pointer; list-style:none; }
+.faq__item summary::-webkit-details-marker { display:none; }
+.faq__item summary::after { content:"+"; position:absolute; right:.2rem; top:.8rem; color:var(--first-color); font-size:1.5rem; font-weight:400; }
+.faq__item[open] summary::after { content:"−"; }
+.faq__item p { padding:0 1.5rem 1.15rem 0; font-size:.9rem; line-height:1.8; }
+.faq__item a { color:var(--first-color); font-weight:600; text-decoration:underline; }
+.faq__cta { display:flex; flex-direction:column; align-items:center; gap:1.25rem; margin-top:3rem; padding:2rem; border-radius:1.5rem; background:var(--container-color); text-align:center; }
+.faq__cta h2 { margin:.35rem 0 .5rem; color:var(--title-color); font:clamp(1.5rem,4vw,2.2rem) var(--second-font); }
+.faq__cta p { max-width:550px; font-size:.9rem; line-height:1.7; }
+.faq__cta .button { display:inline-flex; align-items:center; gap:.5rem; }
+@media(min-width:700px) { .faq-page { padding-top:8rem; } .faq__group { padding:2rem 2.25rem; } .faq__cta { flex-direction:row; justify-content:space-between; text-align:left; padding:2.5rem 3rem; } }
