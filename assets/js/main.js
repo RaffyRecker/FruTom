@@ -437,7 +437,8 @@ if (typeof window.ScrollReveal === 'function') {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || 'No pudimos completar la suscripción.');
 
-      status.textContent = result.message || '¡Gracias por suscribirte a FruTom!';
+      // Suscripción completada: no mostrar mensaje de confirmación en pantalla.
+      status.textContent = '';
       status.dataset.state = 'success';
       form.reset();
     } catch (error) {
