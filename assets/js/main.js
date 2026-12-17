@@ -60,6 +60,14 @@ window.addEventListener('scroll', scrollUp)
 const sections = document.querySelectorAll('section[id]')
     
 const scrollActive = () =>{
+  // Si se accede a la sección Suscríbete, conservar su selección azul
+  // durante el resto de la navegación por la página principal.
+  const subscribeLink = document.querySelector('.nav__menu a[href="#join"]');
+  if (document.getElementById('join') && window.location.hash === '#join' && subscribeLink) {
+    document.querySelectorAll('.nav__menu .nav__link').forEach(link => link.classList.remove('active-link'));
+    subscribeLink.classList.add('active-link');
+    return;
+  }
   // En Nosotros, mantener el enlace activo incluso al desplazarse hasta el footer.
   if (document.getElementById('nosotros')) return;
   	const scrollDown = window.scrollY
@@ -78,6 +86,8 @@ const scrollActive = () =>{
 	})
 }
 window.addEventListener('scroll', scrollActive)
+window.addEventListener('hashchange', scrollActive)
+scrollActive()
 
 /*=============== DARK LIGHT THEME ===============*/ 
 const themeButton = document.getElementById('theme-button')
