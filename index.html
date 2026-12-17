@@ -166,27 +166,27 @@
                <div class="join__content grid">
                   <div class="join__data">
                      <h2 class="section__title">
-                        Obtenga las <br> 
-                        Mejores Frutas 
+                        Obtenga las <br>
+                        Mejores Frutas
                      </h2>
-
                      <p class="join__description">
-                        Manténgase al día de las últimas cosechas de fruta 
+                        Manténgase al día de las últimas cosechas de fruta
                         e infórmese con nosotros.
                      </p>
                   </div>
 
-                  <form action="" class="join__form">
-                     <input type="email" placeholder="Introduzca su email" class="join__input">
-
-                     <button class="join__button button">
+                  <form action="/api/subscribe" method="POST" class="join__form" id="newsletter-form">
+                     <label class="visually-hidden" for="newsletter-email">Correo electrónico</label>
+                     <input type="email" name="email" id="newsletter-email" placeholder="Introduzca su email" class="join__input" autocomplete="email" maxlength="254" required>
+                     <input type="text" name="website" class="newsletter-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                     <button type="submit" class="join__button button" id="newsletter-submit">
                         Suscríbase Ahora
                      </button>
+                     <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite"></p>
                   </form>
 
                   <img src="assets/img/join-bg.png" alt="image" class="join__bg">
                </div>
-
                <img src="assets/img/leaf.png" alt="image" class="join__leaf-1">
                <img src="assets/img/leaf.png" alt="image" class="join__leaf-2">
             </div>
