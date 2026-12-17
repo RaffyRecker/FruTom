@@ -54,21 +54,34 @@ window.addEventListener('scroll', scrollUp)
 
 /*=============== SCROLL SECTIONS ACTIVE LINK ===============*/
 const sections = document.querySelectorAll('section[id]')
-const scrollActive = () =>{
-    const scrollDown = window.scrollY
-    sections.forEach(current =>{
-        const sectionHeight = current.offsetHeight,
-              sectionTop = current.offsetTop - 58,
-              sectionId = current.getAttribute('id'),
-              sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
-        if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight){
-            sectionsClass?.classList.add('active-link')
-        }else{
-            sectionsClass?.classList.remove('active-link')
-        }
-    })
-}
-window.addEventListener('scroll', scrollActive)
+const scrollActive = () => {
+    const currentPath = window.location.pathname.replace(/\\/$/, '') || '/';
+    const navLinks = document.querySelectorAll('.nav__menu .nav__link');
+    navLinks.forEach(link => link.classList.remove('active-link'));
+
+    // La página Nosotros mantiene su selección aunque se desplace por el contenido.
+    if (currentPath.endsWith('/nosotros.html')) {
+        document.querySelector('.nav__menu a[href$="nosotros.html"]')?.classList.add('active-link');
+        return;
+    }
+
+    // En la página principal, marca el enlace de la sección visible (incluida Suscríbete).
+    const currentSection = Array.from(sections).find(section => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= 120 && rect.bottom > 120;
+    });
+    if (currentSection) {
+        const sectionId = currentSection.id;
+        const matchingLink = Array.from(navLinks).find(link => {
+            const url = new URL(link.href, window.location.href);
+            return url.pathname === window.location.pathname && url.hash === '#' + sectionId;
+        });
+        matchingLink?.classList.add('active-link');
+    }
+};
+window.addEventListener('scroll', scrollActive, { passive: true });
+window.addEventListener('load', scrollActive);
+scrollActive();
 
 /*=============== DARK LIGHT THEME ===============*/
 const themeButton = document.getElementById('theme-button')
