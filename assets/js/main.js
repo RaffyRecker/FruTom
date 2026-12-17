@@ -389,14 +389,33 @@ if (typeof window.ScrollReveal === 'function') {
             "https://images.unsplash.com/photo-1582655299221-2b6bffb1a7b5?auto=format&fit=crop&w=900&q=85"
       ]
 };
-    // La imagen principal se conserva exactamente como aparece en la tarjeta del producto.
-    modalImage.src = image?.getAttribute('src') || '';
+    // La imagen principal comienza con la foto original de la tarjeta.
+    const originalMainSrc = image?.getAttribute('src') || '';
+    modalImage.src = originalMainSrc;
     modalImage.alt = name;
     const extraPhotos = fruitPhotos[name.toLocaleLowerCase('es')] || [];
     if (gallery) {
       gallery.innerHTML = extraPhotos.map((src, index) =>
-        '<span class="fruit-modal-thumb" aria-label="Foto adicional ' + (index + 1) + ' de ' + name + '"><img src="' + src + '" alt="' + name + ' - foto adicional ' + (index + 1) + '" loading="lazy"></span>'
+        '<span class="fruit-modal-thumb" tabindex="0" role="img" aria-label="Ver foto adicional ' + (index + 1) + ' de ' + name + '"><img src="' + src + '" alt="' + name + ' - foto adicional ' + (index + 1) + '" loading="lazy"></span>'
       ).join('');
+
+      // Cambiar la imagen principal al pasar el mouse por cada miniatura.
+      const showThumb = thumb => {
+        const thumbImage = thumb?.querySelector('img');
+        if (!thumbImage) return;
+        modalImage.src = thumbImage.src;
+        modalImage.alt = thumbImage.alt;
+      };
+      const restoreMain = () => {
+        modalImage.src = originalMainSrc;
+        modalImage.alt = name;
+      };
+      gallery.querySelectorAll('.fruit-modal-thumb').forEach(thumb => {
+        thumb.addEventListener('mouseenter', () => showThumb(thumb));
+        thumb.addEventListener('mouseleave', restoreMain);
+        thumb.addEventListener('focus', () => showThumb(thumb));
+        thumb.addEventListener('blur', restoreMain);
+      });
     }
     document.getElementById('fruit-modal-add').onclick = () => {
       const addButton = card.querySelector('[data-add-to-cart]');
