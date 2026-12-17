@@ -60,6 +60,8 @@ window.addEventListener('scroll', scrollUp)
 const sections = document.querySelectorAll('section[id]')
     
 const scrollActive = () =>{
+  // En Nosotros, mantener el enlace activo incluso al desplazarse hasta el footer.
+  if (document.getElementById('nosotros')) return;
   	const scrollDown = window.scrollY
 
 	sections.forEach(current =>{
