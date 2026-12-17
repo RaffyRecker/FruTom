@@ -1345,3 +1345,37 @@ body.dark-theme{
   .about__details { padding-top: 6rem; gap: 2.5rem; }
   .about__card { padding: 2rem; }
 }
+
+
+/*=============== PÁGINA NOSOTROS FRUTOM ===============*/
+.about-page { position:relative; overflow:hidden; padding-top:5.5rem; }
+.about-page__hero,.about-page__story { display:grid; align-items:center; gap:2.5rem; }
+.about-page__copy { max-width:560px; }
+.about-page__copy h1 { font-size:clamp(2.4rem,6vw,4.5rem); line-height:1.08; margin-bottom:1.25rem; }
+.about-page__copy h1 span { color:var(--first-color); }
+.about-page__copy p,.about-page__story-copy p { line-height:1.9; margin-bottom:1.6rem; }
+.about-page__hero-image,.about-page__story-image { position:relative; display:grid; place-items:center; min-height:260px; padding:1rem; border-radius:2rem; background:var(--container-color); }
+.about-page__hero-image img,.about-page__story-image img { width:min(100%,470px); max-height:420px; object-fit:contain; filter:var(--shadow-img); }
+.about-page__image-badge { position:absolute; right:.5rem; bottom:1rem; display:flex; align-items:center; gap:.5rem; padding:.75rem 1rem; border-radius:2rem; background:var(--body-color); color:var(--first-color); box-shadow:0 8px 25px rgba(0,0,0,.1); font-size:.78rem; font-weight:600; }
+.about-page__story { margin-top:5rem; }
+.about-page__story-copy h2 { margin-bottom:1rem; }
+.about-page__section-heading { max-width:650px; margin:0 auto 2rem; text-align:center; }
+.about-page__section-heading p { line-height:1.7; }
+.about-page__mission { margin-top:6rem; }
+.about-page__pillars { display:grid; grid-template-columns:1fr; gap:1.5rem; }
+.about-page__card { overflow:hidden; border-radius:1.4rem; background:var(--container-color); box-shadow:0 12px 35px rgba(0,0,0,.06); }
+.about-page__card>img { display:block; width:100%; height:220px; object-fit:contain; padding:1.2rem; background:color-mix(in srgb,var(--first-color) 9%,var(--container-color)); }
+.about-page__card-content { padding:1.5rem; }
+.about-page__card-icon { display:grid; place-items:center; width:2.8rem; height:2.8rem; margin-bottom:.8rem; border-radius:.9rem; background:color-mix(in srgb,var(--first-color) 15%,transparent); color:var(--first-color); font-size:1.4rem; }
+.about-page__card h3,.about-page__values-grid h3 { margin-bottom:.55rem; color:var(--title-color); font:1.4rem var(--second-font); }
+.about-page__card p,.about-page__values-grid p { font-size:.88rem; line-height:1.75; }
+.about-page__values { margin-top:6rem; }
+.about-page__values-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.about-page__values-grid article { padding:1rem; border-radius:1.2rem; background:var(--container-color); text-align:center; }
+.about-page__values-grid img { width:100%; height:100px; object-fit:contain; margin-bottom:.5rem; }
+.about-page__value-symbol span { display:grid; place-items:center; height:100px; margin-bottom:.5rem; color:var(--first-color); font-size:3rem; }
+.about-page__cta { display:flex; flex-direction:column; align-items:center; gap:1.25rem; margin-top:5rem; padding:2rem; border-radius:1.5rem; background:var(--container-color); text-align:center; }
+.about-page__cta h2 { margin:.35rem 0; color:var(--title-color); font:clamp(1.6rem,4vw,2.3rem) var(--second-font); }
+.about-page__cta p { font-size:.9rem; }
+@media(min-width:700px) { .about-page { padding-top:7rem; } .about-page__hero,.about-page__story { grid-template-columns:1fr 1fr; gap:4rem; } .about-page__story-image { order:0; } .about-page__pillars { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-page__values-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; } .about-page__cta { flex-direction:row; justify-content:space-between; text-align:left; padding:2.5rem 3rem; } }
+@media(min-width:1150px) { .about-page__hero-image,.about-page__story-image { min-height:420px; } .about-page__card>img { height:270px; } .about-page__values-grid article { padding:1.5rem; } }
