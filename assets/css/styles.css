@@ -327,7 +327,7 @@ body.dark-theme{
 
 .home__fruit{
   width: 40px;
-  top: 6.75rem;
+  top: 4.5rem;
   left: 1rem;
 }
 
@@ -765,7 +765,7 @@ body.dark-theme{
     font-size: 2.5rem;
   }
   .home__fruit{
-    top: 5.5rem;
+    top: 3.5rem;
   }
   .home__branch{
     right: -4rem;
@@ -833,6 +833,7 @@ body.dark-theme{
 
   .home__fruit{
     left: 10rem;
+    top: 4.5rem;
   }
 
   .enjoy__container,
@@ -892,7 +893,7 @@ body.dark-theme{
   .home__fruit{
     width: 70px;
     left: 19rem;
-    top: 12rem;
+    top: 9rem;
   }
   .home__title{
     margin-bottom: 1.5rem;
