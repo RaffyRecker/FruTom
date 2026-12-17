@@ -224,9 +224,11 @@ if (typeof window.ScrollReveal === 'function') {
       return;
     }
 
+    const requestedQuantity = Math.max(1, Math.min(99, Number.parseInt(button.dataset.quantity || '1', 10) || 1));
     const existing = cart.find(item => item.name === name);
-    if (existing) existing.quantity += 1;
-    else cart.push({ name, price, quantity: 1 });
+    if (existing) existing.quantity += requestedQuantity;
+    else cart.push({ name, price, quantity: requestedQuantity });
+    delete button.dataset.quantity;
 
     save();
     render();
@@ -427,9 +429,26 @@ if (typeof window.ScrollReveal === 'function') {
         thumb.addEventListener('blur', restoreMain);
       });
     }
+    const quantityInput = document.getElementById('fruit-qty-value');
+    const normalizeQuantity = () => {
+      const value = Math.max(1, Math.min(99, Number.parseInt(quantityInput.value, 10) || 1));
+      quantityInput.value = value;
+      return value;
+    };
+    quantityInput.value = '1';
+    document.getElementById('fruit-qty-minus').onclick = () => {
+      quantityInput.value = Math.max(1, normalizeQuantity() - 1);
+    };
+    document.getElementById('fruit-qty-plus').onclick = () => {
+      quantityInput.value = Math.min(99, normalizeQuantity() + 1);
+    };
+    quantityInput.onchange = normalizeQuantity;
     document.getElementById('fruit-modal-add').onclick = () => {
       const addButton = card.querySelector('[data-add-to-cart]');
-      addButton?.click();
+      if (addButton) {
+        addButton.dataset.quantity = String(normalizeQuantity());
+        addButton.click();
+      }
       close();
     };
     dialog.classList.add('is-visible'); overlay.classList.add('is-visible');
