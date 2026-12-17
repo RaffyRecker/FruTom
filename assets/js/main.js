@@ -407,3 +407,44 @@ if (typeof window.ScrollReveal === 'function') {
   overlay.addEventListener('click', close);
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && dialog.classList.contains('is-visible')) close(); });
 })();
+
+
+/*=============== FRUTOM NEWSLETTER / BREVO ===============*/
+(() => {
+  const form = document.getElementById('newsletter-form');
+  if (!form) return;
+  const emailInput = document.getElementById('newsletter-email');
+  const button = document.getElementById('newsletter-submit');
+  const status = document.getElementById('newsletter-status');
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!emailInput.reportValidity()) return;
+
+    button.disabled = true;
+    status.textContent = 'Registrando tu correo…';
+    status.dataset.state = 'loading';
+
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: emailInput.value.trim(),
+          website: form.elements.website.value
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'No pudimos completar la suscripción.');
+
+      status.textContent = result.message || '¡Gracias por suscribirte a FruTom!';
+      status.dataset.state = 'success';
+      form.reset();
+    } catch (error) {
+      status.textContent = error.message || 'Ocurrió un error. Inténtalo más tarde.';
+      status.dataset.state = 'error';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
