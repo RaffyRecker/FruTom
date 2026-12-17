@@ -1379,3 +1379,13 @@ body.dark-theme{
 .about-page__cta p { font-size:.9rem; }
 @media(min-width:700px) { .about-page { padding-top:7rem; } .about-page__hero,.about-page__story { grid-template-columns:1fr 1fr; gap:4rem; } .about-page__story-image { order:0; } .about-page__pillars { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-page__values-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; } .about-page__cta { flex-direction:row; justify-content:space-between; text-align:left; padding:2.5rem 3rem; } }
 @media(min-width:1150px) { .about-page__hero-image,.about-page__story-image { min-height:420px; } .about-page__card>img { height:270px; } .about-page__values-grid article { padding:1.5rem; } }
+
+/* Selector de cantidad junto al botón Agregar al carrito */
+
+.fruit-modal-purchase { display:flex; align-items:stretch; gap:.7rem; margin-top:1.2rem; }
+.fruit-modal-quantity { display:flex; align-items:center; flex:0 0 auto; border:1px solid var(--first-color); border-radius:2rem; overflow:hidden; background:var(--container-color); }
+.fruit-modal-quantity button { width:38px; min-height:48px; color:var(--first-color); font-size:1.25rem; font-weight:700; cursor:pointer; }
+.fruit-modal-quantity input { width:38px; min-height:48px; padding:0; border:0; outline:0; background:transparent; color:var(--title-color); text-align:center; font:600 .95rem var(--body-font); -moz-appearance:textfield; }
+.fruit-modal-quantity input::-webkit-inner-spin-button,.fruit-modal-quantity input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.fruit-modal-purchase .fruit-modal-add { flex:1; width:auto; }
+@media(max-width:380px) { .fruit-modal-purchase { gap:.4rem; } .fruit-modal-quantity button { width:32px; } .fruit-modal-quantity input { width:30px; } .fruit-modal-purchase .fruit-modal-add { padding:.8rem .55rem; font-size:.8rem; } }
