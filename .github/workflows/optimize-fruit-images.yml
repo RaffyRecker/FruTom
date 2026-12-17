@@ -1,0 +1,78 @@
+name: Optimizar imágenes de frutas
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar pngquant
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pngquant
+
+      - name: Comprimir PNG conservando transparencia
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(assets/img/frutas/*.png)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No se encontraron imágenes PNG."
+            exit 0
+          fi
+
+          before=0
+          after=0
+          changed=0
+
+          for file in "${files[@]}"; do
+            original=$(stat -c%s "$file")
+            before=$((before + original))
+            temp=$(mktemp --suffix=.png)
+
+            if pngquant --quality=55-80 --speed 1 --strip --force --output "$temp" "$file"; then
+              optimized=$(stat -c%s "$temp")
+              if [ "$optimized" -lt "$original" ]; then
+                mv "$temp" "$file"
+                changed=$((changed + 1))
+                echo "Optimizada: $file ($original -> $optimized bytes)"
+              else
+                rm -f "$temp"
+                echo "Sin mejora: $file"
+              fi
+            else
+              rm -f "$temp"
+              echo "Se conserva el original: $file (pngquant no alcanzó la calidad mínima)"
+            fi
+
+            final_size=$(stat -c%s "$file")
+            after=$((after + final_size))
+          done
+
+          echo "Archivos optimizados: $changed de ${#files[@]}"
+          echo "Tamaño total antes: $before bytes"
+          echo "Tamaño total después: $after bytes"
+          if [ "$before" -gt 0 ]; then
+            reduction=$(( (before - after) * 100 / before ))
+            echo "Reducción total: ${reduction}%"
+          fi
+
+      - name: Guardar cambios en GitHub
+        run: |
+          if git diff --quiet -- assets/img/frutas; then
+            echo "No hubo reducciones de tamaño; no se crea commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/img/frutas/*.png
+          git commit -m "Optimizar imágenes PNG de frutas"
+          git push
