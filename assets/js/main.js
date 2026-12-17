@@ -400,16 +400,26 @@ if (typeof window.ScrollReveal === 'function') {
       ).join('');
 
       // Cambiar la imagen principal al pasar el mouse por cada miniatura.
+      // Fundido suave al cambiar entre la imagen principal y las miniaturas.
+      modalImage.style.transition = 'opacity 260ms ease-in-out';
+      const fadeToImage = (src, alt) => {
+        if (!src || modalImage.src === src) return;
+        modalImage.style.opacity = '0.35';
+        const nextImage = new Image();
+        nextImage.onload = () => {
+          modalImage.src = src;
+          modalImage.alt = alt;
+          requestAnimationFrame(() => { modalImage.style.opacity = '1'; });
+        };
+        nextImage.onerror = () => { modalImage.style.opacity = '1'; };
+        nextImage.src = src;
+      };
       const showThumb = thumb => {
         const thumbImage = thumb?.querySelector('img');
         if (!thumbImage) return;
-        modalImage.src = thumbImage.src;
-        modalImage.alt = thumbImage.alt;
+        fadeToImage(thumbImage.src, thumbImage.alt);
       };
-      const restoreMain = () => {
-        modalImage.src = originalMainSrc;
-        modalImage.alt = name;
-      };
+      const restoreMain = () => fadeToImage(originalMainSrc, name);
       gallery.querySelectorAll('.fruit-modal-thumb').forEach(thumb => {
         thumb.addEventListener('mouseenter', () => showThumb(thumb));
         thumb.addEventListener('mouseleave', restoreMain);
