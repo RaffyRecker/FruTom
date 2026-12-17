@@ -382,8 +382,7 @@ if (typeof window.ScrollReveal === 'function') {
       ],
       "fresas": [
             "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=900&q=85",
-            "https://images.unsplash.com/photo- strawberry?auto=format&fit=crop&w=900&q=85",
-            "https://images.unsplash.com/photo-1543528176-61b239e7d4d4?auto=format&fit=crop&w=900&q=85"
+                    "https://images.unsplash.com/photo-1543528176-61b239e7d4d4?auto=format&fit=crop&w=900&q=85"
       ],
       "mango": [
             "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=900&q=85",
