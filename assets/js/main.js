@@ -119,7 +119,11 @@ if (typeof window.ScrollReveal === 'function') {
     });
     sr.reveal('.home__data, .join__container, .footer');
     sr.reveal('.home__img', { origin: 'bottom' });
-    sr.reveal('.enjoy__card, .popular__card', { interval: 100 });
+    sr.reveal('.enjoy__card', { interval: 100 });
+    // En productos.html, las tarjetas aparecen sin efecto ScrollReveal.
+    if (!document.getElementById('productos')) {
+      sr.reveal('.popular__card', { interval: 100 });
+    }
     sr.reveal('.enjoy .section__title');
     sr.reveal('.about__data', { origin: 'right' });
     sr.reveal('.about__img', { origin: 'left' });
