@@ -417,13 +417,19 @@ if (typeof window.ScrollReveal === 'function') {
   const button = document.getElementById('newsletter-submit');
   const status = document.getElementById('newsletter-status');
 
+  // No mostrar mensajes de estado, éxito, error ni validación del navegador.
+  if (status) {
+    status.textContent = '';
+    status.hidden = true;
+    status.setAttribute('aria-hidden', 'true');
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!emailInput.reportValidity()) return;
+    if (!emailInput.checkValidity()) return;
 
     button.disabled = true;
-    status.textContent = 'Registrando tu correo…';
-    status.dataset.state = 'loading';
+    if (status) status.textContent = '';
 
     try {
       const response = await fetch('/api/subscribe', {
@@ -434,18 +440,13 @@ if (typeof window.ScrollReveal === 'function') {
           website: form.elements.website.value
         })
       });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.message || 'No pudimos completar la suscripción.');
-
-      // Suscripción completada: no mostrar mensaje de confirmación en pantalla.
-      status.textContent = '';
-      status.dataset.state = 'success';
+      if (!response.ok) throw new Error('Subscription failed');
       form.reset();
-    } catch (error) {
-      status.textContent = error.message || 'Ocurrió un error. Inténtalo más tarde.';
-      status.dataset.state = 'error';
+    } catch (_) {
+      // Se mantiene silencioso: no mostrar mensajes al visitante.
     } finally {
       button.disabled = false;
+      if (status) status.textContent = '';
     }
   });
 })();
