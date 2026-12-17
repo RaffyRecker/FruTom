@@ -329,6 +329,7 @@ body.dark-theme{
   width: 40px;
   top: 4.5rem;
   left: 1rem;
+  transform: translate(-2cm, -1cm);
 }
 
 .home__img{
