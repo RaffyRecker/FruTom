@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css" crossorigin="">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261217-videos">
+<title>Videos promocionales | FruTom</title>
+</head>
+<body>
+      <header class="header" id="header">
+         <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+               <img src="assets/img/logo.png" alt="logo">FruTom
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+               <ul class="nav__list">
+                  <li class="nav__item">
+                     <a href="index.html#home" class="nav__link active-link">Inicio</a>
+                  </li>
+
+                  <li class="nav__item">
+                     <a href="nosotros.html" class="nav__link">Nosotros</a>
+                  </li>
+
+                  <li class="nav__item">
+                     <a href="productos.html" class="nav__link">Productos</a>
+                  </li>
+
+                  <li class="nav__item">
+                     <a href="index.html#join" class="nav__link">Unete</a>
+                  </li>
+
+                  
+               </ul>
+
+               <!-- Boton cerrar-->
+               <div class="nav__close" id="nav-close">
+                  <i class="ri-close-line"></i>
+               </div>
+
+               <img src="assets/img/branch-2.png" alt="" class="nav__img-1">
+               <img src="assets/img/fruit-line-1.png" alt="" class="nav__img-2">
+            </div>
+
+            <div class="nav__buttons">
+               <!-- Tema del boton -->
+               <i class="ri-moon-line change-theme" id="theme-button"></i>
+
+               <!-- Abrir carrito de compras -->
+               <button class="cart-trigger" id="cart-open" type="button" aria-label="Abrir carrito de compras">
+                  <i class="ri-shopping-cart-2-line"></i>
+                  <span id="cart-count">0</span>
+               </button>
+
+               <!--  Cambio de boton-->
+               <div class="nav__toggle" id="nav-toggle">
+                  <i class="ri-apps-2-line"></i>
+               </div>
+            </div>
+         </nav>
+      </header>
+
+
+<main class="main">
+  <section class="video-page section" id="videos">
+    <div class="video__intro container">
+      <span class="about__eyebrow">FRESCURA QUE INSPIRA</span>
+      <h1 class="section__title">Videos <span>promocionales</span></h1>
+      <p>Muy pronto podrás conocer más de FruTom a través de videos sobre nuestras frutas, ideas para disfrutar productos frescos y novedades de la tienda.</p>
+    </div>
+    <div class="video__content container">
+      <article class="video__feature">
+        <div class="video__placeholder" aria-label="Espacio reservado para un video promocional de FruTom">
+          <i class="ri-play-circle-line" aria-hidden="true"></i>
+          <span>PRÓXIMAMENTE</span>
+        </div>
+        <div class="video__feature-data">
+          <span class="about__eyebrow">VIDEO DESTACADO</span>
+          <h2>Descubre el mundo FruTom</h2>
+          <p>Estamos preparando nuestro video de presentación para compartir contigo lo que nos mueve: frescura, sabor y una mejor forma de disfrutar las frutas.</p>
+        </div>
+      </article>
+      <div class="video__grid">
+        <article class="video__card">
+          <div class="video__card-visual"><i class="ri-leaf-line" aria-hidden="true"></i></div>
+          <div><span>FRESCURA</span><h3>La calidad que nos inspira</h3><p>Un vistazo a nuestra selección de frutas frescas.</p></div>
+        </article>
+        <article class="video__card">
+          <div class="video__card-visual"><i class="ri-heart-pulse-line" aria-hidden="true"></i></div>
+          <div><span>BIENESTAR</span><h3>Ideas para disfrutar tus frutas</h3><p>Próximamente: ideas sencillas para incorporar frutas a tu día.</p></div>
+        </article>
+        <article class="video__card">
+          <div class="video__card-visual"><i class="ri-shopping-basket-2-line" aria-hidden="true"></i></div>
+          <div><span>FRUTOM</span><h3>Conoce cómo comprar</h3><p>Próximamente: una guía visual para hacer tu pedido.</p></div>
+        </article>
+      </div>
+    </div>
+    <div class="video__cta container">
+      <div><span class="about__eyebrow">¿QUIERES SABER MÁS?</span><h2>Conoce nuestros productos</h2><p>Explora el catálogo y encuentra tus frutas favoritas.</p></div>
+      <a class="button" href="productos.html"><i class="ri-shopping-basket-2-line" aria-hidden="true"></i> Ver productos</a>
+    </div>
+    <img src="assets/img/branch-1.png" alt="" class="about__branch">
+  </section>
+</main>
+<style>
+.video__intro{text-align:center;max-width:760px;margin:0 auto 3rem}.video__intro>p{max-width:650px;margin:0 auto;line-height:1.8;color:var(--text-color)}
+.video__content{display:grid;gap:2rem}.video__feature{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2rem;padding:1.5rem;border-radius:1.5rem;background:var(--container-color);box-shadow:0 8px 28px hsla(0,0%,0%,.06)}
+.video__placeholder{min-height:300px;border-radius:1rem;background:linear-gradient(135deg,#e5f2d9,#f8e9c7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;color:#477b3d}.video__placeholder i{font-size:5rem}.video__placeholder span,.video__card>div:last-child>span{font-size:.75rem;font-weight:700;letter-spacing:.14em}
+.video__feature-data h2,.video__cta h2{font-size:1.8rem;margin:.7rem 0}.video__feature-data p,.video__card p,.video__cta p{line-height:1.7;color:var(--text-color)}
+.video__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}.video__card{overflow:hidden;border-radius:1.2rem;background:var(--container-color);box-shadow:0 8px 25px hsla(0,0%,0%,.05)}.video__card-visual{height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#e5f2d9,#f8e9c7);color:#477b3d}.video__card-visual i{font-size:3rem}.video__card>div:last-child{padding:1.25rem}.video__card>div:last-child>span{color:var(--first-color)}.video__card h3{margin:.5rem 0}.video__cta{margin-top:3rem;padding:2rem;border-radius:1.3rem;background:var(--container-color);display:flex;align-items:center;justify-content:space-between;gap:1.5rem}.video__cta h2{margin:.4rem 0}
+@media(max-width:767px){.video__feature{grid-template-columns:1fr}.video__placeholder{min-height:210px}.video__grid{grid-template-columns:1fr}.video__cta{align-items:flex-start;flex-direction:column}}
+</style>
+
+      <!--==================== CARRITO ====================-->
+      <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+      <aside class="cart-panel" id="cart-panel" aria-label="Carrito de compras" aria-hidden="true">
+         <div class="cart-header">
+            <div><span class="cart-eyebrow">TU PEDIDO</span><h2>Mi carrito <span id="cart-count-title">(0)</span></h2></div>
+            <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar carrito"><i class="ri-close-line"></i></button>
+         </div>
+         <button class="cart-clear" id="cart-clear" type="button"><i class="ri-delete-bin-line" aria-hidden="true"></i> Vaciar carrito</button>
+         <div class="cart-items" id="cart-items"><p class="cart-empty">Tu carrito está vacío. ¡Agrega tus frutas favoritas!</p></div>
+         <div class="cart-footer">
+            <div class="cart-total"><span>Subtotal</span><strong id="cart-subtotal">RD$0</strong></div>
+            <div class="cart-total"><span>ITBIS (frutas frescas exentas)</span><strong id="cart-itbis">RD$0</strong></div>
+            <div class="cart-total cart-grand-total"><span>Total</span><strong id="cart-total">RD$0</strong></div>
+            <div class="checkout-heading"><span class="cart-eyebrow">DATOS DE ENTREGA</span><h3>Completa tu pedido</h3></div>
+            <label class="cart-label" for="customer-name">Nombre completo *</label>
+            <input class="cart-input" id="customer-name" type="text" autocomplete="name" placeholder="Tu nombre" required>
+            <label class="cart-label" for="customer-phone">Teléfono / WhatsApp *</label>
+            <input class="cart-input" id="customer-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" pattern="(809|829|849) [0-9]{3}-[0-9]{4}" placeholder="(809) 555-1234" required>
+            <label class="cart-label" for="customer-address">Dirección de entrega *</label>
+            <textarea class="cart-input cart-textarea" id="customer-address" autocomplete="street-address" placeholder="Calle, número, sector y municipio" rows="2" required></textarea>
+            <label class="cart-label" for="customer-note">Indicaciones (opcional)</label>
+            <textarea class="cart-input cart-textarea" id="customer-note" placeholder="Referencia para encontrar tu dirección" rows="2"></textarea>
+            <div class="checkout-payment">
+              <span class="cart-eyebrow">MÉTODO DE PAGO</span>
+              <label class="payment-option"><input type="radio" name="payment-method" value="contra-entrega" checked> <span><strong>Pago al recibir</strong><small>Coordina el pago al momento de la entrega.</small></span></label>
+              <label class="payment-option payment-option-disabled"><input type="radio" name="payment-method" value="google-pay" disabled> <span><strong>Google Pay</strong><small>Próximamente · todavía no acepta cobros.</small></span><span class="payment-soon">Próximamente</span></label>
+            </div>
+            <button class="cart-checkout" id="checkout-whatsapp" type="button"><i class="ri-whatsapp-line"></i> Enviar pedido por WhatsApp</button>
+            <p class="cart-payment-note">No se realizará ningún cobro en línea.</p>
+         </div>
+      </aside>
+
+
+      <!--==================== FOOTER ====================-->
+      <footer class="footer">
+         <div class="footer__container container grid">
+            <div>
+               <a href="index.html" class="footer__logo">
+                  <img src="assets/img/logo.png" alt="image">FruTom
+               </a>
+
+               <p class="footer__description">
+                  Comer saludable, mejora tu salud. <br> 
+                  ¡Elija las mejores frutas!
+               </p>
+            </div>
+
+            <div class="footer__data grid">
+               <div>
+                  <h3 class="footer__title">Empresa</h3>
+
+                  <ul class="footer__links">
+                     <li>
+                        <a href="faqs.html" class="footer__link">FAQs</a>
+                     </li>
+
+                     <li>
+                        <a href="nosotros.html" class="footer__link">Nosotros</a>
+                     </li>
+
+                     <li>
+                        <a href="contacto.html" class="footer__link">Contacto</a>
+                     </li>
+                  </ul>
+               </div>
+
+               <div>
+                  <h3 class="footer__title">Noticias</h3>
+
+                  <ul class="footer__links">
+                     <li>
+                        <a href="productos.html" class="footer__link">Productos</a>
+                     </li>
+
+                     <li>
+                        <a href="testimonios.html" class="footer__link">Testimonios</a>
+                     </li>
+
+                     <li>
+                        <a href="#" class="footer__link">Videos</a>
+                     </li>
+                  </ul>
+               </div>
+
+               <div>
+                  <h3 class="footer__title">Dirección</h3>
+
+                  <ul class="footer__links">
+                     <li class="footer__info">
+                        C/ Sánchez No.15, Ocoa<br> 
+                        Republica Dominicana
+                     </li>
+                        
+                     <li class="footer__info">
+                        9AM - 11PM
+                     </li>
+                  </ul>
+               </div>
+
+               <div>
+                  <h3 class="footer__title">Redes Sociales</h3>
+
+                  <div class="footer__social">
+                     <a href="https://www.facebook.com/" target="_blank" class="footer__social-link">
+                        <i class="ri-facebook-circle-line"></i>
+                     </a>
+
+                     <a href="https://www.instagram.com/" target="_blank" class="footer__social-link">
+                        <i class="ri-instagram-line"></i>
+                     </a>
+
+                     <a href="https://www.youtube.com/" target="_blank" class="footer__social-link">
+                        <i class="ri-youtube-line"></i>
+                     </a>
+                  </div>
+               </div>
+            </div>
+
+            <img src="assets/img/fruit-line-3.png" alt="image" class="footer__fruit">
+            <img src="assets/img/branch-1.png" alt="image" class="footer__branch-1">
+            <img src="assets/img/branch-2.png" alt="image" class="footer__branch-2">
+         </div>
+
+         <span class="footer__copy">
+            &#169; Todos los Derechos Reservados por
+            <a href="#" target="_blank" class="footer__copy-1">HackMasters Inc. & </a>
+            <a href="https://instagram.com/_paolabreus1?utm_source=qr&igshid=MzNlNGNkZWQ4Mg==" target="_blank" class="footer__copy-1">Paola Abreu</a>
+         </span>
+         
+      </footer>
+
+
+      <!--========== SCROLL UP ==========-->
+      <a href="#" class="scrollup" id="scroll-up">
+         <i class="ri-arrow-up-s-line"></i>
+      </a>
+
+      <!--=============== SCROLLREVEAL ===============-->
+      <script src="assets/js/scrollreveal.min.js"></script>
+
+      <!--=============== MAIN JS ===============-->
+      <script src="assets/js/main.js?v=20261217-faq"></script>
+
+<script src="assets/js/scrollreveal.min.js"></script>
+</body>
+</html>
